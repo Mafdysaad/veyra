@@ -1,11 +1,12 @@
 import 'package:flame/game.dart';
 import 'package:flame/events.dart';
 import 'package:flutter/material.dart';
+import 'package:veyra/game/components/obstacles/obstacle.dart';
 
 import 'components/player/player.dart';
 import 'components/world/ground.dart';
 
-class VeyraGame extends FlameGame with TapCallbacks {
+class VeyraGame extends FlameGame with TapCallbacks, HasCollisionDetection {
   late final Player player;
 
   @override
@@ -38,6 +39,10 @@ class VeyraGame extends FlameGame with TapCallbacks {
     add(ground1);
     add(ground2);
     add(player);
+    final obstacle = Obstacle()
+      ..position = Vector2(size.x * 0.8, groundHeight - 22.5);
+
+    add(obstacle);
 
     debugPrint('Veyra Game Loaded!');
   }
