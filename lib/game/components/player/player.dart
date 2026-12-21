@@ -1,7 +1,8 @@
+import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 
-class Player extends PositionComponent {
+class Player extends PositionComponent with CollisionCallbacks {
   double speed = 100;
   double gravity = 1000;
   double jumpForce = -500;
@@ -16,6 +17,14 @@ class Player extends PositionComponent {
         position: Vector2(100, 300),
         anchor: Anchor.center,
       );
+
+  @override
+  Future<void> onLoad() async {
+    await super.onLoad();
+
+    add(CircleHitbox());
+  }
+
   void jump() {
     if (!isGrounded) return;
 
